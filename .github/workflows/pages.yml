@@ -15,6 +15,7 @@ jobs:
       contents: read
       pages: read
     outputs:
+      artifact: ${{ steps.bundle.outputs.name }}
       source: ${{ steps.pages.outputs.source }}
     steps:
       - uses: actions/checkout@v7
@@ -32,8 +33,11 @@ jobs:
             node --check "public/$file"
             grep -Fq "src=\"$file\"" public/index.html
           done
+      - id: bundle
+        run: echo "name=github-pages-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v5
         with:
+          name: ${{ steps.bundle.outputs.name }}
           path: public
       - name: Check the repository's Pages source
         id: pages
@@ -65,3 +69,5 @@ jobs:
       - uses: actions/configure-pages@v6
       - id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ needs.package.outputs.artifact }}
