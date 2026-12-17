@@ -4,10 +4,10 @@
 h2{margin:3px;font-size:clamp(24px,3vw,40px)}#prompt{font-size:clamp(30px,4.3vw,68px);min-height:25vh;display:grid;align-content:center;justify-items:center;line-height:1.35;padding:10px}#rule{color:#ceede5}#clock{font-size:30px;color:#ffda78}#controls{margin:18px 0}#go{min-width:140px;font-size:21px}#teams{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0}.team{background:#fff5de;color:#103438;border-radius:15px;padding:6px}.team button{background:#15584e;color:white;padding:4px;width:44px}.team strong{font-size:25px;padding:0 8px}.board{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:min(100%,540px);font-size:clamp(24px,3.8vw,49px)}.board>*{background:#ffffff1c;border-radius:12px;padding:4px}.board button{font-size:.67em}mark{background:#ffdf85!important}progress{accent-color:#ffce64;max-width:95%}#note{color:#ffdf87}#note:empty{display:none}input{vertical-align:middle}#filter{padding:5px}#hero svg{width:clamp(100px,14vw,175px)}@media(max-width:760px){#grid{grid-template-columns:repeat(2,1fr)}.tile{flex-direction:column;text-align:center}.tile small{font-size:13px}#teams{grid-template-columns:1fr 1fr}#field{flex-direction:column}#live{width:95%}header{justify-content:center}#hero svg{width:80px}small{font-size:12px}button{padding:8px}#prompt{min-height:15vh}}
 </style>
 <link href="party.css" rel="stylesheet">
-<body class="opening"><div id="flakes" aria-hidden="true"></div>
+<link rel="stylesheet" href="magic.css"><body class="opening"><div id="flakes" aria-hidden="true"></div>
 <section id="welcome">
  <div class="cover">
-  <div class="coverCopy">
+  <div id="greeter"></div><div class="coverCopy">
    <h1>聖誕同樂祭</h1>
    <p>24 人　·　4 隊　·　9 個挑戰</p>
    <div class="row"><button class="gold" onclick="begin(true)">▶　進入遊戲</button>
@@ -25,7 +25,7 @@ h2{margin:3px;font-size:clamp(24px,3vw,40px)}#prompt{font-size:clamp(30px,4.3vw,
  <button class="gold" onclick="booth.open()">📷 影相館</button><button onclick="awards()">🏆 成績</button>
 </div></header>
 <div id="note" role=status></div>
-<section id="lobby"><div id="hero"><svg viewBox="0 0 200 174"><path fill="#e94946" d="M31 86Q38 -17 120 13Q165 25 174 66L134 50L149 91"/><circle fill="white" cx="174" cy="65" r="17"/><path fill="#fff" d="M28 74Q0 127 49 143Q86 201 135 144Q179 135 150 73"/><rect x="39" y="55" width="100" height="78" rx="36" fill="#ffbd8f"/><rect x="19" y="50" width="140" height="32" rx="16" fill="#fff"/><path stroke="#283234" stroke-width="6" stroke-linecap="round" d="M66 92v5m46 -5v5"/><circle cx="89" cy="118" r="15" fill="#802932"/><path fill="white" d="M89 108Q73 91 44 119Q70 132 89 111Q106 131 134 119Q104 91 89 108"/><ellipse cx="89" cy="105" rx="12" ry="8" fill="#f07860"/></svg><div><small><b>✦　MERRY CHRISTMAS　✦</b></small><h1>聖誕同樂祭</h1>24 人　·　4 隊　·　60 分鐘</div></div><div id="grid"></div><footer>首關開始全場計時　·　每隊 6 人，完成任務由老師加分　·　預留 4 分鐘頒獎</footer></section>
+<section id="lobby"><div id="hero"><div id="mascot"></div><div><small><b>✦　MERRY CHRISTMAS　✦</b></small><h1>聖誕同樂祭</h1>24 人　·　4 隊　·　60 分鐘</div></div><div id="grid"></div><footer>首關開始全場計時　·　每隊 6 人，完成任務由老師加分　·　預留 4 分鐘頒獎</footer></section>
 <section id="stage" hidden><h2 id="title"></h2><p id="rule"></p><div id="field"><div id="live" hidden><video id="v" playsinline webkit-playsinline muted autoplay disablepictureinpicture></video><canvas id="mask" width="1280" height="720"></canvas></div><div id="task"><div id="prompt"></div><div id="clock"></div></div></div>
 <div id="filter" class=row hidden>
 <button id="selfStart" class="gold" onclick="toggleCamera()">開鏡頭變身</button>
@@ -68,4 +68,4 @@ h2{margin:3px;font-size:clamp(24px,3vw,40px)}#prompt{font-size:clamp(30px,4.3vw,
    <div id="help" role="status"></div>
  </div>
 </section>
-<script src="game.js"></script><script src="music.js"></script><script src="party.js"></script></body></html>
+<script src="three.min.js"></script><script src="snowstar.js"></script><script src="game.js"></script><script src="deer.js"></script><script src="presents.js"></script><script src="cards.js"></script><script src="sleigh.js"></script><script src="boss.js"></script><script src="music.js"></script><script src="party.js"></script><script src="magic.js"></script></body></html>

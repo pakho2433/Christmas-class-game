@@ -25,17 +25,21 @@ jobs:
         run: |
           set -eu
           mkdir public
-          for file in index.html game.js music.js party.js party.css aurora.jpg candy.jpg workshop.jpg tiles.jpg santa.webp; do
+          for file in index.html game.js music.js party.js snowstar.js three.min.js deer.js presents.js cards.js sleigh.js boss.js magic.js party.css magic.css THREE-LICENSE.txt aurora.jpg candy.jpg workshop.jpg tiles.jpg santa.webp; do
             test -s "$file"
             cp "$file" public/
           done
-          for file in game.js music.js party.js; do
+          for file in game.js music.js party.js snowstar.js three.min.js deer.js presents.js cards.js sleigh.js boss.js magic.js; do
             node --check "public/$file"
             grep -Fq "src=\"$file\"" public/index.html
           done
+          cat game.js party.js magic.js | node --check
           cp public/game.js public/rounds.js
-          sed -i "s/src=\"game.js\"/src=\"rounds.js\"/" public/index.html
+          cp public/party.js public/studio.js
+          sed -i 's/src="game.js"/src="festival.js"/;s/src="party.js"/src="studio.js"/' public/index.html
+          cp public/game.js public/festival.js
           cp public/index.html public/play.html
+          cp public/index.html public/show.html
       - id: bundle
         run: echo "name=github-pages-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v5

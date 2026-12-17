@@ -1,4 +1,5 @@
 function begin(withMusic) {
+  snowStar.mount('mascot','hello')
   document.body.classList.remove('opening')
   $('welcome').hidden=true
   muted=!withMusic
@@ -62,7 +63,7 @@ function camTools(){
  show('enlarge',!!stream);show('align',!!stream)
  show('live',on);show('santaShot',!!stream&&!pending)
  if(inStudio()){show('stillTools',!on);show('liveTools',on);$('shutter').disabled=pending||!stream}
- if(g===8&&!inStudio()&&on)say('Ho Ho Ho！')
+ if(g===8&&!inStudio()&&on)say('Ho Ho Ho！');else if(g===8&&!inStudio()&&!on&&round===0)winterReady(8)
 }
 function closeCam(){
  camId++;clearTimeout(camTimer);cancelAnimationFrame(anim);pending=false
@@ -125,6 +126,7 @@ function drawSanta(ready){
  }else{ctx.font='bold 28px sans-serif';ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText('等候相機…',fx,fy)}
  ctx.restore()
  ctx.drawImage(suit,ox,oy,sw,sh)
+ twinkles(ctx,w,h)
 }
 const booth=(()=>{
  const panel=$('booth'),area=$('photoArea'),names=['aurora','workshop','candy'],titles=['極光雪村','聖誕小屋','糖果樂園']
@@ -132,7 +134,7 @@ const booth=(()=>{
  const hint='全螢幕時，點畫面返回，左右滑動換景。合照前請先取得入鏡同學同意。'
  let which=0,timer,fromGame=false
  function open(){
-   if(g===4||g===6||g===2)enter(g)
+   if(g>=0&&g<9&&g!==8)enter(g);snowStar.stop()
    closeCam();panel.hidden=false;document.body.classList.add('inBooth')
    area.insertBefore($('live'),$('snap'));syncMusic();stop()
  }
@@ -144,7 +146,7 @@ const booth=(()=>{
  }
  function exit(){
    if(panel.classList.contains('projecting'))unproject()
-   stop();panel.hidden=true;$('field').prepend($('live'));document.body.classList.remove('inBooth');syncMusic()
+   stop();panel.hidden=true;$('field').prepend($('live'));document.body.classList.remove('inBooth');syncMusic();if(g<0)snowStar.mount('mascot','hello');if(g===2||g===4)enter(g)
  }
  function choose(n){
    which=(n+3)%3;scene.src=names[which]+'.jpg';scene.alt='Merry Christmas · '+titles[which]
