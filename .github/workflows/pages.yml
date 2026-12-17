@@ -25,14 +25,17 @@ jobs:
         run: |
           set -eu
           mkdir public
-          for file in index.html game.js face.js model.js LICENSE-face-api.txt; do
+          for file in index.html game.js music.js party.js party.css aurora.jpg candy.jpg workshop.jpg tiles.jpg santa.webp; do
             test -s "$file"
             cp "$file" public/
           done
-          for file in game.js face.js model.js; do
+          for file in game.js music.js party.js; do
             node --check "public/$file"
             grep -Fq "src=\"$file\"" public/index.html
           done
+          cp public/game.js public/rounds.js
+          sed -i "s/src=\"game.js\"/src=\"rounds.js\"/" public/index.html
+          cp public/index.html public/play.html
       - id: bundle
         run: echo "name=github-pages-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v5
@@ -71,3 +74,4 @@ jobs:
         uses: actions/deploy-pages@v5
         with:
           artifact_name: ${{ needs.package.outputs.artifact }}
+

@@ -1,7 +1,9 @@
 # Christmas Class Game 🎄
 
-小四聖誕同樂日 • 24 人分四隊，老師用 iPad Safari 開啟 GitHub Pages，橫向投影到大電視。
+[進入遊戲](https://pakho2433.github.io/Christmas-class-game/) · [聖誕影相館](https://pakho2433.github.io/Christmas-class-game/#photos)
 
-請先取得拍攝及展示同意。鏡頭和咪高峰預設關閉，影像和音量在裝置上處理，不錄影、不上載。聖誕變身建議逐位面向鏡頭，光線充足時效果最佳。其餘關卡由老師判分。
+24 人分成四隊，老師可用 iPad Safari 橫向投影到大電視。點「進入遊戲」開始播放 Jingle Bells 和 We Wish You a Merry Christmas 的器樂版。第 5 關及第 7 關會暫停背景音樂，避免干擾遊戲。
 
-本專案使用 face-api.js 0.22.2 及 Tiny Face Detector，授權見 LICENSE-face-api.txt。
+影相館可以只顯示全螢幕背景。按一下畫面可返回，左右掃可換景。按「開鏡頭變身」時，鏡頭中央一小部分會顯示在聖誕老人的面框內。可拖動位置或調整大小。請先取得入鏡及拍攝同意。相片在瀏覽器中合成，選擇儲存才會下載。程式不錄影、不傳送相片，不需上傳學生資料。
+
+靜態網頁以 GitHub Actions 發佈。正式網站只包含入口、遊戲、音樂、相框程式及本機圖像。舊版面部模型不載入。開發時可在本機用 localhost 提供靜態網頁。
